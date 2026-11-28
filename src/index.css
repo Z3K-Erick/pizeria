@@ -27,3 +27,16 @@ body {
 
 ::-webkit-scrollbar { display: none; }
 * { scrollbar-width: none; }
+
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #1A1108 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
