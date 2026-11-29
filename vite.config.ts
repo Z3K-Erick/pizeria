@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
-import siteConfiguration from './.site-config/make/site.json'
+import siteConfiguration from './.site-config/site.json'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -74,7 +74,7 @@ type SiteConfiguration = {
   }
 }
 
-/** Applies /.site-config/make/site.json to the generated document shell. */
+/** Applies /.site-config/site.json to the generated document shell. */
 function siteConfigurationPlugin(config: SiteConfiguration): Plugin {
   function sanitizeHtmlValue(value: string | undefined): string {
     return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''
@@ -328,7 +328,7 @@ function siteReactRefreshBoundaryFallback(): Plugin {
 }
 
 /**
- * Serves a blank render-target page at /.site-config/make/kit.html that
+ * Serves a blank render-target page at /.site-config/kit.html that
  * the site preview script drives directly. The page exposes a
  * registry of every file matching `storiesGlob` on
  * window.__SITE__.stories so the design surface can dynamically
@@ -340,7 +340,7 @@ function siteReactRefreshBoundaryFallback(): Plugin {
  */
 function siteMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin {
   const storiesGlob = Array.isArray(options.storiesGlob) ? options.storiesGlob : [options.storiesGlob]
-  const ROUTE = '/.site-config/make/kit.html'
+  const ROUTE = '/.site-config/kit.html'
   const VIRTUAL_ID = 'virtual:site-stories'
   const RESOLVED_ID = '\0' + VIRTUAL_ID
   const STORIES_MODULE = `export const stories = import.meta.glob(${JSON.stringify(storiesGlob)})`
